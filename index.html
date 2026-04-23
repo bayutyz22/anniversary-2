@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bayu & Nia — 2 Years</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;600&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #fdf6ee;
+      --gold: #c9a96e;
+      --gold-light: #e8d5b0;
+      --deep: #2b1a0e;
+      --rose: #b56b6b;
+      --rose-light: #e8c4c4;
+      --ink: #3a2416;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease, width 0.3s, height 0.3s, opacity 0.3s;
+      opacity: 0.6;
+    }
+
+    /* Floating Petals */
+    .petal {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      font-size: 1rem;
+      animation: floatPetal linear infinite;
+    }
+    @keyframes floatPetal {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.5; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+      padding: 60px 24px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201,169,110,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(181,107,107,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 80%, rgba(201,169,110,0.08) 0%, transparent 50%);
+      z-index: 0;
+    }
+
+    .ornament {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.3s forwards;
+    }
+
+    .hero-names {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 10vw, 7rem);
+      font-weight: 600;
+      color: var(--deep);
+      line-height: 1;
+      margin: 18px 0 10px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.6s forwards;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--gold);
+      display: block;
+      line-height: 1.1;
+    }
+
+    .hero-years {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: 0;
+      animation: fadeUp 1s ease 0.9s forwards;
+      margin-top: 10px;
+    }
+
+    .hero-date {
+      margin-top: 28px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.1s forwards;
+    }
+    .hero-date span {
+      display: inline-block;
+      border: 1px solid var(--gold-light);
+      padding: 10px 30px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 36px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.8s forwards;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.2); }
+    }
+
+    /* Divider */
+    .divider {
+      display: flex; align-items: center; gap: 20px;
+      max-width: 400px; margin: 0 auto 60px;
+      padding: 0 24px;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--gold-light); }
+    .divider-icon { color: var(--gold); font-size: 1.1rem; }
+
+    /* Sections */
+    section { padding: 80px 24px; position: relative; z-index: 1; }
+
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      color: var(--deep);
+      text-align: center;
+      margin-bottom: 50px;
+      font-weight: 300;
+    }
+
+    /* Reasons */
+    #reasons {
+      background: linear-gradient(160deg, #fff9f3 0%, var(--cream) 100%);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .reason-card {
+      background: white;
+      border: 1px solid var(--gold-light);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .reason-card.visible {
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .reason-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(43,26,14,0.08);
+    }
+    .reason-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--rose));
+    }
+    .reason-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .reason-text {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--ink);
+      font-style: italic;
+    }
+
+    /* Memories (Foto & Video) */
+    #memories {
+      background: var(--cream);
+    }
+    .media-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .media-item {
+      flex: 1 1 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .media-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .media-content {
+      width: 100%;
+      background: white;
+      padding: 12px;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 15px 35px rgba(43,26,14,0.06);
+      border-radius: 4px;
+      transition: transform 0.4s ease;
+    }
+    .media-content:hover {
+      transform: translateY(-8px);
+    }
+    .media-content img, .media-content video {
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+      display: block;
+    }
+    .media-caption {
+      margin-top: 20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: var(--gold);
+      font-size: 1.3rem;
+      text-align: center;
+    }
+
+    /* Letter */
+    #letter {
+      background: var(--deep);
+      color: var(--cream);
+    }
+    #letter .section-title { color: var(--gold-light); }
+    #letter .section-label { color: var(--gold); }
+
+    .letter-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .letter-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.25);
+      padding: 56px 52px;
+      position: relative;
+    }
+    @media (max-width: 600px) {
+      .letter-card { padding: 36px 28px; }
+    }
+
+    .letter-card::before, .letter-card::after {
+      content: '';
+      position: absolute;
+      width: 24px; height: 24px;
+      border-color: var(--gold);
+      border-style: solid;
+      opacity: 0.5;
+    }
+    .letter-card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+    .letter-card::after  { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+    .letter-salutation {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .letter-body {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.95;
+      color: rgba(253,246,238,0.88);
+    }
+    .letter-body p + p { margin-top: 20px; }
+
+    .letter-sign {
+      margin-top: 36px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--gold);
+      text-align: right;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--cream);
+    }
+    footer .heart {
+      font-size: 1.6rem;
+      color: var(--rose);
+      display: block;
+      margin-bottom: 12px;
+      animation: heartbeat 1.8s ease infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.2); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.15); }
+      56% { transform: scale(1); }
+    }
+    footer p {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <p class="ornament" style="position:relative;z-index:1;">✦ two years of us ✦</p>
+    <h1 class="hero-names" style="position:relative;z-index:1;">
+      Bayu
+      <span class="hero-amp">&</span>
+      Nia
+    </h1>
+    <p class="hero-years" style="position:relative;z-index:1;">2nd Anniversary</p>
+    
+    <div class="hero-date" style="position:relative;z-index:1;">
+      <span>2 th April</span>
+    </div>
+
+    <div style="position:relative; z-index:1; margin-top: 35px; opacity: 0; animation: fadeUp 1s ease 1.4s forwards;">
+      <audio controls loop style="height: 35px; border-radius: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+        <source src="lagu-kita.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung audio.
+      </audio>
+    </div>
+
+    <div class="scroll-hint" style="z-index:1;">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <section id="reasons">
+    <p class="section-label">beberapa dari banyak</p>
+    <h2 class="section-title">Alasan mengapa aku mencintaimu</h2>
+    <div class="reasons-grid" id="reasonsGrid">
+      </div>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section id="memories">
+    <p class="section-label">Momen Indah Kita</p>
+    <h2 class="section-title">Kenangan Favoritku</h2>
+    
+    <div class="media-grid">
+      <div class="media-item">
+        <div class="media-content">
+          <img src="foto-kita.jpg" alt="Foto Bayu dan Nia">
+        </div>
+        <p class="media-caption">Momen yang tak terlupakan 🤍</p>
+      </div>
+
+      <div class="media-item">
+        <div class="media-content">
+          <video controls>
+            <source src="video-kita.mp4" type="video/mp4">
+            Maaf, browser kamu tidak mendukung pemutar video.
+          </video>
+        </div>
+        <p class="media-caption">Tawa kita bersama ✨</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section id="letter">
+    <p class="section-label">from Nia yuliah</p>
+    <h2 class="section-title">Happy Anniversary</h2>
+    <div class="letter-wrap">
+      <div class="letter-card">
+        <p class="letter-salutation">My dearest Nia,</p>
+        <div class="letter-body">
+          <p>Dua tahun. Rasanya masih seperti kita baru berada di awal sesuatu yang tak terbatas, sesuatu yang tak pernah kita bayangkan sebelum kita bertemu. Setiap pagi aku bangun dan tahu kamu ada di duniaku, rasanya seperti keajaiban yang sunyi.</p>
+          <p>Kamu punya cara untuk membuat momen-momen terkecil pun terasa berarti. Tawa bersama atas hal-hal sepele. Kehangatan kehadiranmu di ruangan biasa. Kamu telah mengajariku bahwa cinta tidak selalu tentang tindakan besar, tetapi tentang pemilihan satu sama lain yang mantap dan lembut, setiap hari.</p>
+          <p>Aku memikirkan betapa kita telah tumbuh bersama. Percakapan yang berlangsung hingga bintang-bintang mulai redup. Caramu memberi ruang untukku saat aku sangat membutuhkannya. Kamu adalah bab favoritku, tempat teramanku, dan petualangan terhebatku sekaligus.</p>
+          <p>Dua tahun hanyalah prolog. Aku ingin terus menulis kisah ini bersamamu melalui semua musim, semua hari Selasa biasa, dan setiap momen luar biasa di antaranya. Kamu adalah, dan akan selalu menjadi, orang favoritk.</p>
+          <p>Happy anniversary, my love. Thank you for being you. Thank you for us.</p>
+        </div>
+        <p class="letter-sign">Forever yours, Nia 🤍</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span class="heart">♥</span>
+    <p>Bayu & Nia · 2 th April · Two beautiful years</p>
+  </footer>
+
+  <script>
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    const ring = document.getElementById('cursorRing');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+      cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+      rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    // Reasons
+    const reasons = [
+      { n: "01", text: "Cara tawamu memenuhi setiap ruangan, itu adalah suara terindah di duniaku." },
+      { n: "02", text: "Kamu mencintaiku di hari-hari terburukku tanpa membuatku merasa seperti beban. Itu langka dan berharga." },
+      { n: "03", text: "Kebaikanmu bukan hanya padaku, tetapi juga pada semua orang di sekitarmu. Itu membuatku menjadi orang yang lebih baik." },
+      { n: "04", text: "Hal-hal kecil yang kamu ingat: apa yang kusuka, apa yang membuatku takut, apa yang membuatku tersenyum. Kamu melihatku." },
+      { n: "05", text: "Kamu membuat sebuah rumah terasa seperti sebuah perasaan, bukan tempat. Di mana pun kamu berada, di situlah tempatku seharusnya berada." },
+      { n: "06", text: "Dua tahun bersamamu adalah petualangan terindah dan terlembut. Aku akan memilihmu selamanya." },
+    ];
+
+    const grid = document.getElementById('reasonsGrid');
+    reasons.forEach((r, i) => {
+      const card = document.createElement('div');
+      card.className = 'reason-card';
+      card.style.animationDelay = (i * 0.12) + 's';
+      card.innerHTML = `<div class="reason-number">${r.n}</div><p class="reason-text">${r.text}</p>`;
+      grid.appendChild(card);
+    });
+
+    // Scroll reveal untuk animasi memudar saat di-scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    
+    document.querySelectorAll('.reason-card, .media-item').forEach(c => observer.observe(c));
+
+    // Floating petals
+    const petals = ['🌸','🌹','✿','❀','✾','🌷'];
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = petals[Math.floor(Math.random() * petals.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+      p.style.animationDuration = (12 + Math.random() * 16) + 's';
+      p.style.animationDelay = (Math.random() * 20) + 's';
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
